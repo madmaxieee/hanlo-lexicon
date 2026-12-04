@@ -21,6 +21,22 @@ From the repository root, supply your local corpus, converter checkout and outpu
 folder. Reuse the same output folder to retain its exact context exclusions and
 handled-request journal.
 
+Before creating or updating a pilot harvest, screen the issue's articles:
+
+```sh
+python3 tools/tsbp/harvest.py \
+  --corpus /path/to/tsbp.jsonl --issue 390 --check-articles
+```
+
+`harvest.py` strips TSBP editorial headers and footers for script measurement and
+automatically excludes all-POJ and all-TL articles before anchor extraction,
+normalization and MOE lookup. Inspect every entry in `auto_excluded` and
+`flagged` (for example parallel Han-Lo/Roman or foreign-language articles), then
+record any issue-specific manual exclusions in
+`/path/to/pilot/excluded-articles.json` before harvesting. Pass
+`--include-romanized-articles` when a harvest intentionally keeps auto-detected
+all-romanized articles.
+
 ```sh
 python3 tools/tsbp/harvest.py \
   --corpus /path/to/tsbp.jsonl --issue 390 \
@@ -65,14 +81,18 @@ data, never a source citation; original MOE checksum checks remain unchanged.
 
 The optional `excluded-contexts.json` in the output folder is a JSON array of
 exact literal phrases; `--exclude-contexts` can select another file. This is
-separate from final-anchor Ignore choices. An optional
-`excluded-articles.json` is an issue-specific JSON array of exact corpus document
-IDs. These articles are omitted before anchor extraction, normalization and MOE
+separate from final-anchor Ignore choices. All-POJ and all-TL articles are
+omitted automatically into `romanized_article_exclusions` (unless
+`--include-romanized-articles` is passed), and an optional
+`excluded-articles.json` records issue-specific manual exclusions as a JSON
+array of exact corpus document IDs under `article_exclusions`. Both kinds of
+omitted articles are excluded before anchor extraction, normalization and MOE
 lookup, and from review coverage totals. The source corpus and its checksum remain
 unchanged; `summary.json` records the omitted articles' IDs, titles and URLs.
-`--exclude-articles` selects another configuration file. Unknown IDs in the selected
-issue stop the harvest, so a mistyped exclusion cannot silently leave an article
-in the review. For example:
+`--exclude-articles` selects another configuration file. Listing an auto-detected
+all-POJ or all-TL article in `excluded-articles.json` is valid, while unknown IDs
+in the selected issue stop the harvest so a mistyped exclusion cannot silently
+leave an article in the review. For example:
 
 ```json
 ["tsbp:2016-08_lanmai-san-po-bih-jit-thau-chham-koane"]
@@ -251,7 +271,8 @@ to review. Ambiguous identities remain unmapped pending a maintainer decision.
 
 ## Handoff
 
-Report the issue, pilot and exported review paths, screening model and coverage,
-keep/hold/reject counts, and any pending custom requests or identity conflicts.
-For authorized imports, report created IDs/paths and validation results. Keep
-language-screen decisions distinct from spelling adoption and entry review status.
+Report the issue, auto-excluded and manually excluded articles, pilot and
+exported review paths, screening model and coverage, keep/hold/reject counts, and
+any pending custom requests or identity conflicts. For authorized imports, report
+created IDs/paths and validation results. Keep language-screen decisions distinct
+from spelling adoption and entry review status.

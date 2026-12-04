@@ -258,3 +258,16 @@ test('cards fold to one clickable row manually, and later approved passages fold
   assert.doesNotMatch(reload.nodes.get('rows').innerHTML,/card-folded/);
   assert.ok(Object.keys(value(page,'reviewExport().ui_state.disclosures')).some(id=>id.includes('fold:')));
 });
+
+test('article-policy displays auto-excluded all-romanized and manually excluded articles',()=>{
+  const empty=setup([group('roman',[occurrence('roman',1)])]);
+  assert.equal(empty.nodes.get('article-policy').textContent,'');
+
+  const populated=setup([group('roman',[occurrence('roman',1)])],{extra:{
+    romanized_article_exclusions:{articles:[{id:'tsbp:poj',title:'Poem POJ'},{id:'tsbp:tl',title:'Poem TL'}]},
+    article_exclusions:{articles:[{id:'tsbp:manual',title:'Manual Exclude'}]},
+  }});
+  const policyText=populated.nodes.get('article-policy').textContent;
+  assert.match(policyText,/Auto-excluded all-romanized \(POJ\/TL\) articles \(2\): Poem POJ \(tsbp:poj\), Poem TL \(tsbp:tl\)/);
+  assert.match(policyText,/Manually excluded articles \(1\): Manual Exclude \(tsbp:manual\)/);
+});

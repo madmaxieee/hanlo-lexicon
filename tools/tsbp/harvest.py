@@ -29,6 +29,124 @@ def latin(char):
     return "LATIN" in unicodedata.name(char, "")
 
 
+CATALOG_TITLE = re.compile(r"台文通訊BONG報\s*\d+\s*期")
+TAIL_BOILERPLATE = re.compile(
+    r"(?:\n|^)(?:"
+    r"#?[^\n]{0,30}專欄[，,]本文使用"
+    r"|#?台文通訊BONG報\s*\d+\s*期"
+    r"|#?台灣羅馬字協會\s*(?:\n+（簡稱「台羅會」）)?簡介"
+    r"|歡迎捐款贊助"
+    r"|#?李江却台語文教基金會\s*需要你"
+    r"|◎?逐個月贊助本會"
+    r"|-{10,}\s*\n+\s*(?:歡迎捐款|台文通訊BONG報|#?李江却|#?台灣羅馬字協會)"
+    r").*",
+    re.S,
+)
+HEADER_METADATA_LINE = re.compile(
+    r"^(?:(?:作者|文|圖|譯|編註)\s*[：:／/]|本專欄「台羅會交流道」|台文通訊BONG報|第\d+期|-{5,}$)"
+)
+
+ROMANIZED_MIN_LATIN_CHARS = 40
+ROMANIZED_MIN_LATIN_RATIO = 0.88
+ROMANIZED_MIN_TONED_ANCHOR_RATIO = 0.25
+FLAGGED_MIN_LATIN_RATIO = 0.60
+
+
+def han(char):
+    return "\u3400" <= char <= "\u9fff" or "\U00020000" <= char <= "\U000323af"
+
+
+def has_tone_mark(anchor):
+    return (
+        any(unicodedata.category(c).startswith("M") for c in unicodedata.normalize("NFD", anchor))
+        or any(c in "123456789" for c in anchor)
+    )
+
+
+def article_body(text):
+    """Strip TSBP editorial headers/footers before measuring script balance."""
+    body = TAIL_BOILERPLATE.sub("", text)
+    return "\n".join(
+        line.strip()
+        for line in body.splitlines()
+        if line.strip() and not HEADER_METADATA_LINE.match(line.strip())
+    )
+
+
+def romanized_article_metrics(text):
+    """Measure Han vs. Latin balance on article prose (all-POJ and all-TL)."""
+    body = article_body(text)
+    han_chars = sum(1 for c in body if han(c))
+    latin_chars = sum(1 for c in body if latin(c))
+    total = han_chars + latin_chars
+    raw_latin_ratio = latin_chars / total if total else 0.0
+    anchors = [body[a:b] for a, b in spans(body)]
+    toned = sum(1 for anchor in anchors if has_tone_mark(anchor))
+    raw_toned_ratio = toned / len(anchors) if anchors else 0.0
+    all_romanized = (
+        latin_chars >= ROMANIZED_MIN_LATIN_CHARS
+        and raw_latin_ratio >= ROMANIZED_MIN_LATIN_RATIO
+        and raw_toned_ratio >= ROMANIZED_MIN_TONED_ANCHOR_RATIO
+    )
+    flagged = (
+        latin_chars >= ROMANIZED_MIN_LATIN_CHARS
+        and raw_latin_ratio >= FLAGGED_MIN_LATIN_RATIO
+        and not all_romanized
+    )
+    return {
+        "body_han_chars": han_chars,
+        "body_latin_chars": latin_chars,
+        "body_latin_ratio": round(raw_latin_ratio, 4),
+        "toned_anchor_ratio": round(raw_toned_ratio, 4),
+        "all_romanized": all_romanized,
+        "flagged": flagged,
+    }
+
+
+def inspect_issue_articles(docs, catalog, issue, excluded_articles=()):
+    """Summarize per-article script ratios for pre-harvest exclusion screening."""
+    excluded_set = set(excluded_articles)
+    articles, auto_excluded, flagged = [], [], []
+    for doc in docs:
+        metrics_row = romanized_article_metrics(doc["text"])
+        if doc["id"] in excluded_set:
+            status = "manual_excluded"
+        elif metrics_row["all_romanized"]:
+            status = "auto_excluded"
+        elif metrics_row["flagged"]:
+            status = "flagged"
+        else:
+            status = "ok"
+        entry = {
+            "id": doc["id"],
+            "title": doc["metadata"]["title"],
+            "url": doc["metadata"]["original_url"],
+            "characters": len(doc["text"]),
+            "status": status,
+            **metrics_row,
+        }
+        articles.append(entry)
+        if status == "auto_excluded":
+            auto_excluded.append(entry)
+        elif status == "flagged":
+            flagged.append(entry)
+    return {
+        "issue": issue,
+        "article_count": len(docs),
+        "excluded_catalog_ids": [d["id"] for d in catalog],
+        "manual_excluded_ids": sorted(excluded_set),
+        "policy": {
+            "min_latin_chars": ROMANIZED_MIN_LATIN_CHARS,
+            "min_latin_ratio": ROMANIZED_MIN_LATIN_RATIO,
+            "min_toned_anchor_ratio": ROMANIZED_MIN_TONED_ANCHOR_RATIO,
+            "flagged_min_latin_ratio": FLAGGED_MIN_LATIN_RATIO,
+        },
+        "auto_excluded": auto_excluded,
+        "flagged": flagged,
+        "articles": articles,
+    }
+
+
 def preferred_index(root):
     spec = importlib.util.spec_from_file_location('preferred_form_lexicon', root / 'tools/lexicon.py')
     lexicon = importlib.util.module_from_spec(spec)
@@ -211,10 +329,8 @@ def occurrences(doc, radius, excluded_contexts=()):
                 "clause_start": cs, "clause_end": ce,
                 "line": text.count("\n", 0, a) + 1,
                 "offset_unit": "Unicode code points in normalized corpus text",
-                "mixed_clause": any("\u3400" <= c <= "\u9fff" or "\U00020000" <= c <= "\U000323af" for c in clause),
-                "has_tone_mark": any(unicodedata.category(c).startswith("M")
-                                     for c in unicodedata.normalize("NFD", anchor))
-                                 or any(c in "123456789" for c in anchor),
+                "mixed_clause": any(han(c) for c in clause),
+                "has_tone_mark": has_tone_mark(anchor),
             }
 
 
@@ -282,6 +398,7 @@ mark{background:#ffdf89;border-radius:3px;padding:1px 0}a{color:#165ab0}details{
 <p class="muted" id="normalization"></p>
 <p class="muted" id="moe-policy"></p>
 <p class="muted" id="context-policy"></p>
+<p class="muted" id="article-policy"></p>
 </details>
 <details id="ignored-settings"><summary>Edit ignored forms</summary>
 <label for="known">Exact final anchors, comma or newline separated. Case is ignored; tones and hyphens stay distinct.</label>
@@ -307,52 +424,76 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--corpus", type=Path, required=True)
     parser.add_argument("--issue", type=int, required=True)
-    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--out", type=Path)
     parser.add_argument("--known", type=Path)
     parser.add_argument("--exclude-contexts", type=Path, default=None,
                         help="Exact literal context phrases to ignore in every source document")
     parser.add_argument("--exclude-articles", type=Path, default=None,
                         help="JSON array of exact document IDs to omit from this issue")
+    parser.add_argument("--check-articles", action="store_true",
+                        help="Inspect issue articles for all-POJ/all-TL and Latin-heavy bodies without writing pilot files")
+    parser.add_argument("--include-romanized-articles", action="store_true",
+                        help="Retain automatically detected all-POJ/all-TL articles unless listed in --exclude-articles")
     parser.add_argument("--lexicon", type=Path, help="Read tracked preferred forms recursively from entries/")
     parser.add_argument("--mappings", type=Path, help="Shared whole-word source mappings (defaults to decisions/tsbp-source-mappings.json)")
     parser.add_argument("--normalization", type=Path, help="Output from normalize_anchors.mjs")
     parser.add_argument("--moe", action="store_true", help="Look up the pinned MOE dictionary and match mixed-form contexts")
     parser.add_argument("--radius", type=int, default=6)
     args = parser.parse_args()
+    if not args.check_articles and args.out is None:
+        parser.error("--out is required unless --check-articles is set")
     if args.moe and not (args.lexicon and args.normalization):
         raise ValueError("MOE lookup requires --lexicon and --normalization")
-    if args.exclude_contexts is None:
+    if args.exclude_contexts is None and args.out is not None:
         args.exclude_contexts = args.out / 'excluded-contexts.json'
-    if args.exclude_articles is None:
+    if args.exclude_articles is None and args.out is not None:
         args.exclude_articles = args.out / 'excluded-articles.json'
+    excluded_articles = (json.loads(args.exclude_articles.read_text())
+                         if args.exclude_articles is not None and args.exclude_articles.exists() else [])
+    if not isinstance(excluded_articles, list) or any(not isinstance(s, str) or not s for s in excluded_articles):
+        raise ValueError('Article exclusions must be a JSON array of nonempty exact document IDs')
+    content = args.corpus.read_bytes()
+    tagged = [json.loads(line) for line in content.splitlines()
+              if f'issue:{args.issue}'.encode() in line]
+    tagged = [d for d in tagged if f"issue:{args.issue}" in d["metadata"]["tags"]]
+    catalog = [d for d in tagged if CATALOG_TITLE.fullmatch(d["metadata"]["title"])]
+    non_catalog = [d for d in tagged if d not in catalog]
+    unknown = set(excluded_articles) - {d['id'] for d in non_catalog}
+    if unknown:
+        raise ValueError(f'Excluded article IDs not found in issue {args.issue}: {sorted(unknown)}')
+    if args.check_articles:
+        if not non_catalog:
+            raise SystemExit("No articles found for this issue")
+        print(json.dumps(inspect_issue_articles(non_catalog, catalog, args.issue, excluded_articles),
+                         ensure_ascii=False, indent=2))
+        return
+    excluded_set = set(excluded_articles)
+    omitted = [d for d in non_catalog if d['id'] in excluded_set]
+    remaining = [d for d in non_catalog if d['id'] not in excluded_set]
+    if args.include_romanized_articles:
+        auto_omitted, docs = [], remaining
+    else:
+        auto_omitted, docs = [], []
+        for doc in remaining:
+            doc_metrics = romanized_article_metrics(doc["text"])
+            if doc_metrics["all_romanized"]:
+                auto_omitted.append((doc, doc_metrics))
+            else:
+                docs.append(doc)
+    if not docs:
+        raise SystemExit("No articles found for this issue")
     known = {key(s) for s in json.loads(args.known.read_text())} if args.known else set()
     excluded_contexts = json.loads(args.exclude_contexts.read_text()) if args.exclude_contexts.exists() else []
     if not isinstance(excluded_contexts, list) or any(not isinstance(s, str) or not s for s in excluded_contexts):
         raise ValueError('Context exclusions must be a JSON array of nonempty exact phrases')
-    excluded_articles = json.loads(args.exclude_articles.read_text()) if args.exclude_articles.exists() else []
-    if not isinstance(excluded_articles, list) or any(not isinstance(s, str) or not s for s in excluded_articles):
-        raise ValueError('Article exclusions must be a JSON array of nonempty exact document IDs')
     records, preferred = preferred_index(args.lexicon) if args.lexicon else ([], {})
     custom_resolutions = verified_custom_resolutions(
         args.out / 'handled-custom-requests.json', records, args.lexicon)
     normalization = json.loads(args.normalization.read_text()) if args.normalization else None
     normalized = {row["anchor"]: row for row in normalization["records"]} if normalization else {}
-    content = args.corpus.read_bytes()
     persisted = read_settings(args.out, {'issue':args.issue, 'corpus_sha256':hashlib.sha256(content).hexdigest(),
                                          'corpus_path':str(args.corpus)})
     known.update(key(form) for form in persisted.get('ignored_forms', []))
-    tagged = [json.loads(line) for line in content.splitlines()
-              if f'issue:{args.issue}'.encode() in line]
-    tagged = [d for d in tagged if f"issue:{args.issue}" in d["metadata"]["tags"]]
-    catalog = [d for d in tagged if re.fullmatch(r"台文通訊BONG報\s*\d+\s*期", d["metadata"]["title"])]
-    docs = [d for d in tagged if d not in catalog]
-    unknown = set(excluded_articles) - {d['id'] for d in docs}
-    if unknown:
-        raise ValueError(f'Excluded article IDs not found in issue {args.issue}: {sorted(unknown)}')
-    omitted = [d for d in docs if d['id'] in excluded_articles]
-    docs = [d for d in docs if d['id'] not in excluded_articles]
-    if not docs:
-        raise SystemExit("No articles found for this issue")
     texts = {d["id"]: d["text"] for d in docs}
     groups = defaultdict(list)
     blocked_records, skipped_anchors = [], []
@@ -371,7 +512,7 @@ def main():
                for k, rows in groups.items()]
     for group in grouped:
         # Prefer a representative with Han context, preserving corpus order on ties.
-        group["occurrences"].sort(key=lambda row: -sum("\u3400" <= c <= "\u9fff" for c in row["snippet"]))
+        group["occurrences"].sort(key=lambda row: -sum(han(c) for c in row["snippet"]))
     grouped.sort(key=lambda g: (-len(g["occurrences"]), g["key"]))
     baseline = metrics(grouped, texts, set())
     if normalization and set(normalized) != {g["key"] for g in grouped}:
@@ -411,6 +552,28 @@ def main():
                    "articles": [{"id": d['id'], "title": d['metadata']['title'],
                                  "url": d['metadata']['original_url'], "characters": len(d['text'])}
                                 for d in omitted]},
+               "romanized_article_exclusions": {
+                   "enabled": not args.include_romanized_articles,
+                   "policy": {
+                       "min_latin_chars": ROMANIZED_MIN_LATIN_CHARS,
+                       "min_latin_ratio": ROMANIZED_MIN_LATIN_RATIO,
+                       "min_toned_anchor_ratio": ROMANIZED_MIN_TONED_ANCHOR_RATIO,
+                   },
+                   "document_ids": [d["id"] for d, _ in auto_omitted],
+                   "articles": [
+                       {
+                           "id": d["id"],
+                           "title": d["metadata"]["title"],
+                           "url": d["metadata"]["original_url"],
+                           "characters": len(d["text"]),
+                           "body_han_chars": m["body_han_chars"],
+                           "body_latin_chars": m["body_latin_chars"],
+                           "body_latin_ratio": m["body_latin_ratio"],
+                           "toned_anchor_ratio": m["toned_anchor_ratio"],
+                       }
+                       for d, m in auto_omitted
+                   ],
+               },
                "known_forms": sorted(known), "baseline": baseline,
                "handled_custom_requests": custom_resolutions,
                "ignored_segments": persisted.get("ignored_segments", []),
@@ -473,7 +636,7 @@ def main():
     (args.out / "exclusions.json").write_text(json.dumps(exclusions, ensure_ascii=False, indent=2) + "\n")
     (args.out / "known-forms.json").write_text(json.dumps(sorted(known), ensure_ascii=False, indent=2) + "\n")
     (args.out / "review.html").write_text(review_page({**summary, "groups": grouped}, texts))
-    print(json.dumps({k: summary[k] for k in ("issue", "known_forms", "exclusions", "moe", "baseline", "curated_only", "filtered")}, ensure_ascii=False, indent=2))
+    print(json.dumps({k: summary[k] for k in ("issue", "romanized_article_exclusions", "known_forms", "exclusions", "moe", "baseline", "curated_only", "filtered")}, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

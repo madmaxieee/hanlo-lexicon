@@ -556,6 +556,16 @@ $('policy').textContent='The page groups candidates by original Roman-text posit
 $('normalization').textContent='TL lookup spellings preserve original source text. Identical MOE headword/reading cards are merged while all IDs, definitions and source references remain available.';
 $('moe-policy').textContent='Nested and overlapping multi-syllable anchors are listed separately; contained single-syllable matches are suppressed. Pure romanized anchors can use the article and displayed normalized TL reading without an MOE match. For dictionary-backed imports, choose one MOE entry / meaning, its filing reading and any alternates. Additional readings are sourced from that same MOE entry, even when they were not the detected anchor reading.';
 $('context-policy').textContent='Exact context exclusions: '+data.context_exclusions.phrases.join(', ')+' · '+data.context_exclusions.skipped_anchor_occurrences+' anchor occurrences omitted.';
+const articlePolicies=[];
+if(data.romanized_article_exclusions?.articles?.length){
+  articlePolicies.push('Auto-excluded all-romanized (POJ/TL) articles ('+data.romanized_article_exclusions.articles.length+'): '+
+    data.romanized_article_exclusions.articles.map(article=>article.title+' ('+article.id+')').join(', '));
+}
+if(data.article_exclusions?.articles?.length){
+  articlePolicies.push('Manually excluded articles ('+data.article_exclusions.articles.length+'): '+
+    data.article_exclusions.articles.map(article=>article.title+' ('+article.id+')').join(', '));
+}
+$('article-policy').textContent=articlePolicies.join(' · ');
 $('apply').onclick=()=>{ignored=editableIgnores($('known').value.split(/[,，\n]+/).map(text=>norm(text.trim())).filter(Boolean));$('known').value=[...ignored].sort().join(', ');for(const group of data.groups)if(isIgnored(group))decision(group).approved=false;save();render();};
 $('search').oninput=()=>{sectionPage=0;render();};$('showKnown').onchange=()=>{sectionPage=0;render();};
 $('excluded-filter').onchange=()=>{sectionPage=0;render();};

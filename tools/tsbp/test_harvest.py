@@ -7,7 +7,18 @@ import sys
 import hashlib
 from unittest import mock
 
-from harvest import apply_final_exclusions, coverage, key, merged, occurrences, preferred_index, spans, verified_custom_resolutions
+from harvest import (
+    apply_final_exclusions,
+    article_body,
+    coverage,
+    key,
+    merged,
+    occurrences,
+    preferred_index,
+    romanized_article_metrics,
+    spans,
+    verified_custom_resolutions,
+)
 import json
 
 
@@ -52,6 +63,182 @@ class ArticleExclusionTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn('not found in issue 388', result.stderr)
             self.assertEqual(json.loads((root / 'summary.json').read_text()), after)
+
+    def test_chrome_stripping_and_all_poj_and_all_tl_metrics(self):
+        raw = (
+            '作者：測試\n'
+            '編註：說明\n'
+            '文化部公布新計畫，kap台灣文學館合作。\n'
+            '圖片來自檔案庫。\n'
+            '翻譯真用心。\n'
+            '#台羅會交流道 專欄，本文使用傳統白話字。\n'
+            '#台灣羅馬字協會\n簡介：測試\n'
+            '◎逐個月贊助本會\n'
+            '#台文通訊BONG報 388期\n'
+            '歡迎捐款贊助 #李江却台語文教基金會'
+        )
+        body = article_body(raw)
+        self.assertEqual(
+            body,
+            '文化部公布新計畫，kap台灣文學館合作。\n圖片來自檔案庫。\n翻譯真用心。',
+        )
+
+        poj_diacritic = (
+            '《A-pah》/陳俐雯\n\n'
+            'Thiaⁿ-kóng múi 1 ê gín-á lóng ū un-loán ê ka-têng kap hó pêng-iú.\n\n'
+            '#台文通訊BONG報 381期，2025年12月出刊。\n'
+            '歡迎捐款贊助 李江却台語文教基金會'
+        )
+        poj_numeric = 'Chit8 e5 sin1-bun5 beh kong2 Tai5-oan5 e5 tai7-chi3 kap sin1 koa1-si1.'
+        tl_diacritic = (
+            '大跤pôo江某\n作者：陳明仁\n\n'
+            'Ka-tsài ū lí ê ài, tshin-tshiūnn tsi̍t tsūn tshun-thinn ê hong khin-khin tshue.\n\n'
+            '#做伙來唸詩 專欄，本文使用教育部推薦漢字kap台羅。\n'
+            '#台文通訊BONG報 386期，2026年5月出刊。'
+        )
+        tl_numeric = 'Tsit8 e5 goo7-tsap8 hong1-hiang3 e5 Tai5-lo5 bun5-tsiunn1 lian5-sua3.'
+
+        for sample in (poj_diacritic, poj_numeric, tl_diacritic, tl_numeric):
+            m = romanized_article_metrics(sample)
+            self.assertTrue(m['all_romanized'], msg=sample)
+            self.assertFalse(m['flagged'], msg=sample)
+
+        hanlo = '台灣文學館kap朋友做伙讀書，心情足快活，逐家lóng真用心來練習寫台文。'
+        parallel = (
+            '阮阿媽講過一擺故事，逐家聽了足歡喜。\n'
+            'Goán a-má kóng--kòe chi̍t pái kò͘-sū, ta̍k-ke thiaⁿ liáu chiok hoaⁿ-hí.\n'
+        ) * 2
+        english = 'This English paragraph discusses Taiwanese literature and editorial notes without diacritics.'
+        tiny = 'roman。roman'
+
+        self.assertFalse(romanized_article_metrics(hanlo)['all_romanized'])
+        self.assertFalse(romanized_article_metrics(hanlo)['flagged'])
+        self.assertFalse(romanized_article_metrics(parallel)['all_romanized'])
+        self.assertTrue(romanized_article_metrics(parallel)['flagged'])
+        self.assertFalse(romanized_article_metrics(english)['all_romanized'])
+        self.assertTrue(romanized_article_metrics(english)['flagged'])
+        self.assertFalse(romanized_article_metrics(tiny)['all_romanized'])
+        self.assertFalse(romanized_article_metrics(tiny)['flagged'])
+
+    def test_auto_excludes_all_poj_and_all_tl_and_supports_check_articles_and_override(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            corpus = root / 'corpus.jsonl'
+            out_dir = root / 'pilot'
+            articles = [
+                (
+                    'toc',
+                    '台文通訊BONG報 388 期',
+                    388,
+                    '目錄頁，包含台語文資訊kap專欄簡介。',
+                ),
+                (
+                    'all-poj',
+                    '做伙來唸詩 - A-pah',
+                    388,
+                    '《A-pah》/陳俐雯\n\n'
+                    'Thiaⁿ-kóng múi 1 ê gín-á lóng ū un-loán ê ka-têng kap hó pêng-iú.\n\n'
+                    '#台文通訊BONG報 388期，2026年7月出刊。\n歡迎捐款贊助 李江却台語文教基金會',
+                ),
+                (
+                    'all-tl',
+                    '做伙來唸詩 - Luān Tshun-hong',
+                    388,
+                    '大跤pôo江某\n作者：陳明仁\n\n'
+                    'Ka-tsài ū lí ê ài, tshin-tshiūnn tsi̍t tsūn tshun-thinn ê hong khin-khin tshue.\n\n'
+                    '#做伙來唸詩 專欄，本文使用教育部推薦漢字kap台羅。\n'
+                    '#台文通訊BONG報 388期，2026年7月出刊。',
+                ),
+                (
+                    'hanlo',
+                    '漢羅文章',
+                    388,
+                    '甲bái乙，台灣話真媠，逐家做伙講台語，mā愛寫台文。',
+                ),
+                (
+                    'parallel',
+                    '對照文章',
+                    388,
+                    (
+                        '阮阿媽講過一擺故事，逐家聽了足歡喜。\n'
+                        'Goán a-má kóng--kòe chi̍t pái kò͘-sū, ta̍k-ke thiaⁿ liáu chiok hoaⁿ-hí.\n'
+                    ) * 2,
+                ),
+                (
+                    'english',
+                    'English Note',
+                    388,
+                    'This English paragraph discusses Taiwanese literature and editorial notes without diacritics.',
+                ),
+                (
+                    'other-issue',
+                    '別期文章',
+                    389,
+                    '戊bái己，別期內容。',
+                ),
+            ]
+            docs = []
+            for identity, title, issue, text in articles:
+                row = doc(text)
+                row['id'] = identity
+                row['metadata']['title'] = title
+                row['metadata']['tags'] = [f'issue:{issue}']
+                docs.append(row)
+            corpus.write_text(''.join(json.dumps(row, ensure_ascii=False) + '\n' for row in docs))
+            original = corpus.read_bytes()
+
+            harvest_script = str(Path(__file__).with_name('harvest.py'))
+            check_cmd = [
+                sys.executable, harvest_script,
+                '--corpus', str(corpus), '--issue', '388', '--check-articles',
+            ]
+            check_res = subprocess.run(check_cmd, check=True, capture_output=True, text=True)
+            self.assertEqual([p.name for p in root.iterdir()], ['corpus.jsonl'])
+            report = json.loads(check_res.stdout)
+            self.assertEqual(report['excluded_catalog_ids'], ['toc'])
+            self.assertEqual([row['id'] for row in report['auto_excluded']], ['all-poj', 'all-tl'])
+            self.assertEqual([row['id'] for row in report['flagged']], ['parallel', 'english'])
+
+            harvest_cmd = [
+                sys.executable, harvest_script,
+                '--corpus', str(corpus), '--issue', '388', '--out', str(out_dir),
+            ]
+            subprocess.run(harvest_cmd, check=True, capture_output=True, text=True)
+            summary = json.loads((out_dir / 'summary.json').read_text())
+            groups = json.loads((out_dir / 'groups.json').read_text())
+            self.assertTrue(summary['romanized_article_exclusions']['enabled'])
+            self.assertEqual(summary['romanized_article_exclusions']['document_ids'], ['all-poj', 'all-tl'])
+            self.assertEqual(
+                [a['id'] for a in summary['article_inventory']],
+                ['hanlo', 'parallel', 'english'],
+            )
+            expected_chars = sum(len(d['text']) for d in docs if d['id'] in {'hanlo', 'parallel', 'english'})
+            self.assertEqual(summary['baseline']['article_count'], 3)
+            self.assertEqual(summary['baseline']['source_characters'], expected_chars)
+            occ_docs = {occ['document_id'] for group in groups for occ in group['occurrences']}
+            self.assertEqual(occ_docs, {'hanlo', 'parallel', 'english'})
+            self.assertEqual(corpus.read_bytes(), original)
+
+            # Manually excluding an auto-detected all-POJ article stays valid and moves it to article_exclusions.
+            (out_dir / 'excluded-articles.json').write_text('["all-poj"]')
+            subprocess.run(harvest_cmd, check=True, capture_output=True, text=True)
+            with_manual = json.loads((out_dir / 'summary.json').read_text())
+            self.assertEqual(with_manual['article_exclusions']['document_ids'], ['all-poj'])
+            self.assertEqual(with_manual['romanized_article_exclusions']['document_ids'], ['all-tl'])
+
+            # --include-romanized-articles restores auto-excluded articles while honoring manual exclusions.
+            subprocess.run(
+                harvest_cmd + ['--include-romanized-articles'],
+                check=True, capture_output=True, text=True,
+            )
+            included = json.loads((out_dir / 'summary.json').read_text())
+            self.assertFalse(included['romanized_article_exclusions']['enabled'])
+            self.assertEqual(included['romanized_article_exclusions']['document_ids'], [])
+            self.assertEqual(included['article_exclusions']['document_ids'], ['all-poj'])
+            self.assertEqual(
+                [a['id'] for a in included['article_inventory']],
+                ['all-tl', 'hanlo', 'parallel', 'english'],
+            )
 
 
 class ExtractionTests(unittest.TestCase):

@@ -1,0 +1,16 @@
+alternate_readings = []
+canonical_tl = "ha̍h-īng"
+id = 5845
+moe_forms = ["合用"]
+preferred_form = "ha̍h用"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 55; normalized source characters 2530:2535; written form ha̍h用"
+url = "https://tsbp.tgb.org.tw/2015/12/sa-beh.html"
+
+[[sources]]
+row = 2155
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

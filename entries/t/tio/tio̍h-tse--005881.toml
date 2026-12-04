@@ -1,0 +1,16 @@
+alternate_readings = []
+canonical_tl = "tio̍h-tse"
+id = 5881
+moe_forms = ["著災"]
+preferred_form = "tio̍h-tse"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 7; normalized source characters 291:300; written form tio̍h-tse"
+url = "https://tsbp.tgb.org.tw/2015/12/bong.html"
+
+[[sources]]
+row = 8999
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

@@ -1,0 +1,21 @@
+alternate_readings = ["tsuē-kuà"]
+canonical_tl = "tsē-kuà"
+id = 5886
+moe_forms = ["罪過"]
+preferred_form = "tsē-kuà"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 3; normalized source characters 60:67; written form tsē-kuà"
+url = "https://tsbp.tgb.org.tw/2015/12/e_5.html"
+
+[[sources]]
+row = 782
+sheet = "又唸作"
+snapshot = "moe-kautian-3e0b2023e0bd"
+
+[[sources]]
+row = 9841
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

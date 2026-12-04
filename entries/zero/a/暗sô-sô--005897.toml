@@ -1,0 +1,16 @@
+alternate_readings = []
+canonical_tl = "àm-sô-sô"
+id = 5897
+moe_forms = ["暗趖趖"]
+preferred_form = "暗sô-sô"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 11; normalized source characters 573:579; written form 暗sô-sô"
+url = "https://tsbp.tgb.org.tw/2015/12/bong.html"
+
+[[sources]]
+row = 9620
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

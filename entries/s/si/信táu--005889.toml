@@ -1,0 +1,16 @@
+alternate_readings = []
+canonical_tl = "sìn-táu"
+id = 5889
+moe_forms = ["信篤"]
+preferred_form = "信táu"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 21; normalized source characters 1013:1017; written form 信táu"
+url = "https://tsbp.tgb.org.tw/2015/12/sann-kap-ahsi-keki-ki.html"
+
+[[sources]]
+row = 4755
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

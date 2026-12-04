@@ -1,0 +1,16 @@
+alternate_readings = []
+canonical_tl = "kiat"
+id = 5866
+moe_forms = ["搩"]
+preferred_form = "kiat"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 83; normalized source characters 3982:3986; written form kiat"
+url = "https://tsbp.tgb.org.tw/2015/12/sann-kap-ahsi-keki-ki.html"
+
+[[sources]]
+row = 9486
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

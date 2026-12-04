@@ -1,0 +1,16 @@
+alternate_readings = []
+canonical_tl = "pò-thâu"
+id = 5872
+moe_forms = ["報頭"]
+preferred_form = "pò頭"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 3; normalized source characters 167:170; written form pò頭"
+url = "https://tsbp.tgb.org.tw/2015/12/lanmai-bat-in-e.html"
+
+[[sources]]
+row = 8278
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

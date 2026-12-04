@@ -1,0 +1,16 @@
+alternate_readings = ["pûn-kue-kui"]
+canonical_tl = "pûn-ke-kui"
+id = 5851
+moe_forms = ["歕雞胿"]
+preferred_form = "pûn雞胿"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 1; normalized source characters 7:12; written form pûn雞胿"
+url = "https://tsbp.tgb.org.tw/2015/12/an-ne-leh-pun.html"
+
+[[sources]]
+row = 11762
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

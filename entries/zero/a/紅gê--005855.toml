@@ -1,0 +1,16 @@
+alternate_readings = []
+canonical_tl = "âng-gê"
+id = 5855
+moe_forms = ["紅牙"]
+preferred_form = "紅gê"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 7; normalized source characters 598:601; written form 紅gê"
+url = "https://tsbp.tgb.org.tw/2015/12/ke-po.html"
+
+[[sources]]
+row = 5385
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

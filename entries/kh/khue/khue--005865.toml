@@ -1,0 +1,16 @@
+alternate_readings = ["khe"]
+canonical_tl = "khue"
+id = 5865
+moe_forms = ["詼"]
+preferred_form = "khue"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 21; normalized source characters 823:827; written form khue"
+url = "https://tsbp.tgb.org.tw/2015/12/sann-kap-ahsi-keki-ki.html"
+
+[[sources]]
+row = 10050
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

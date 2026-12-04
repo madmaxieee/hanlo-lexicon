@@ -1,0 +1,16 @@
+alternate_readings = ["giám-ngī"]
+canonical_tl = "giám-ngē"
+id = 5842
+moe_forms = ["儼硬"]
+preferred_form = "giám硬"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 17; normalized source characters 1055:1060; written form giám硬"
+url = "https://tsbp.tgb.org.tw/2015/12/giame.html"
+
+[[sources]]
+row = 14542
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

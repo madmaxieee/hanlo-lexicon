@@ -1,0 +1,16 @@
+alternate_readings = []
+canonical_tl = "phànn-tshik"
+id = 5850
+moe_forms = ["冇粟"]
+preferred_form = "phànn粟"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 37; normalized source characters 1494:1500; written form phànn粟"
+url = "https://tsbp.tgb.org.tw/2015/12/an-ne-leh-pun.html"
+
+[[sources]]
+row = 13898
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

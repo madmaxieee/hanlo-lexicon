@@ -1,0 +1,21 @@
+alternate_readings = ["phah-kat-khiû"]
+canonical_tl = "phah-kat-kiû"
+id = 5895
+moe_forms = ["拍結毬"]
+preferred_form = "拍kat毬"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 21; normalized source characters 1400:1405; written form 拍kat毬"
+url = "https://tsbp.tgb.org.tw/2015/12/blog-post_92.html"
+
+[[sources]]
+row = 325
+sheet = "又唸作"
+snapshot = "moe-kautian-3e0b2023e0bd"
+
+[[sources]]
+row = 4109
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

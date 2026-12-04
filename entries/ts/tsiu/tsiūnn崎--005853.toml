@@ -1,0 +1,16 @@
+alternate_readings = []
+canonical_tl = "tsiūnn-kiā"
+id = 5853
+moe_forms = ["上崎"]
+preferred_form = "tsiūnn崎"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 11; normalized source characters 527:534; written form tsiūnn崎"
+url = "https://tsbp.tgb.org.tw/2015/12/bong.html"
+
+[[sources]]
+row = 428
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

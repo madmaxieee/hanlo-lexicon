@@ -1,0 +1,16 @@
+alternate_readings = []
+canonical_tl = "ké-gâu"
+id = 5854
+moe_forms = ["假𠢕"]
+preferred_form = "假gâu"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 15; normalized source characters 732:736; written form 假gâu"
+url = "https://tsbp.tgb.org.tw/2015/12/bong.html"
+
+[[sources]]
+row = 6919
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

@@ -1,0 +1,16 @@
+alternate_readings = []
+canonical_tl = "ânn"
+id = 5887
+moe_forms = ["攔"]
+preferred_form = "ânn"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 9; normalized source characters 697:700; written form ânn"
+url = "https://tsbp.tgb.org.tw/2015/12/ke-po.html"
+
+[[sources]]
+row = 12958
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

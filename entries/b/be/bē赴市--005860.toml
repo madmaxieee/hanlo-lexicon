@@ -1,0 +1,16 @@
+alternate_readings = ["buē-hù-tshī"]
+canonical_tl = "bē-hù-tshī"
+id = 5860
+moe_forms = ["袂赴市"]
+preferred_form = "bē赴市"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 25; normalized source characters 250:254; written form bē赴市"
+url = "https://tsbp.tgb.org.tw/2015/12/blog-post_53.html"
+
+[[sources]]
+row = 13704
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

@@ -1,0 +1,16 @@
+alternate_readings = []
+canonical_tl = "làu-lâng"
+id = 5868
+moe_forms = ["落人"]
+preferred_form = "làu人"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 65; normalized source characters 3304:3308; written form làu人"
+url = "https://tsbp.tgb.org.tw/2015/12/sann-kap-ahsi-keki-ki.html"
+
+[[sources]]
+row = 13773
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

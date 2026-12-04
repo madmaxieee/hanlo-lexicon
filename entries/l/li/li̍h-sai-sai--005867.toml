@@ -1,0 +1,16 @@
+alternate_readings = []
+canonical_tl = "li̍h-sai-sai"
+id = 5867
+moe_forms = ["裂獅獅"]
+preferred_form = "li̍h-sai-sai"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 5; normalized source characters 39:51; written form li̍h-sai-sai"
+url = "https://tsbp.tgb.org.tw/2015/12/blog-post_72.html"
+
+[[sources]]
+row = 14754
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

@@ -1,0 +1,16 @@
+alternate_readings = []
+canonical_tl = "bí-ko-siûnn"
+id = 5901
+moe_forms = ["米糕𣻸"]
+preferred_form = "米糕siûnn"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 19; normalized source characters 689:696; written form 米糕siûnn"
+url = "https://tsbp.tgb.org.tw/2015/12/sann-kap-ahsi-keki-ki.html"
+
+[[sources]]
+row = 2797
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

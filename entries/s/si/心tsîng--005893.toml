@@ -1,0 +1,21 @@
+alternate_readings = ["sim-tsiânn"]
+canonical_tl = "sim-tsîng"
+id = 5893
+moe_forms = ["心情"]
+preferred_form = "心tsîng"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 3; normalized source characters 48:55; written form 心tsiânn"
+url = "https://tsbp.tgb.org.tw/2015/12/e_5.html"
+
+[[sources]]
+row = 1048
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"
+
+[[sources]]
+row = 89
+sheet = "又唸作"
+snapshot = "moe-kautian-3e0b2023e0bd"

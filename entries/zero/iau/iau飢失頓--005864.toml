@@ -1,0 +1,16 @@
+alternate_readings = []
+canonical_tl = "iau-ki-sit-tǹg"
+id = 5864
+moe_forms = ["枵飢失頓"]
+preferred_form = "iau飢失頓"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 13; normalized source characters 1139:1145; written form iau飢失頓"
+url = "https://tsbp.tgb.org.tw/2015/12/blog-post_38.html"
+
+[[sources]]
+row = 14136
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

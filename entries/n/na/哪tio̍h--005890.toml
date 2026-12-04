@@ -1,0 +1,16 @@
+alternate_readings = []
+canonical_tl = "ná-tio̍h"
+id = 5890
+moe_forms = ["哪著"]
+preferred_form = "哪tio̍h"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 73; normalized source characters 3625:3631; written form 哪tio̍h"
+url = "https://tsbp.tgb.org.tw/2015/12/sann-kap-ahsi-keki-ki.html"
+
+[[sources]]
+row = 5840
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

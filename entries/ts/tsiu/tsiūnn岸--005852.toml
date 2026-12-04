@@ -1,0 +1,16 @@
+alternate_readings = []
+canonical_tl = "tsiūnn-huānn"
+id = 5852
+moe_forms = ["上岸"]
+preferred_form = "tsiūnn岸"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 15; normalized source characters 1123:1130; written form tsiūnn岸"
+url = "https://tsbp.tgb.org.tw/2015/12/lanmai-bat-in-e.html"
+
+[[sources]]
+row = 22090
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

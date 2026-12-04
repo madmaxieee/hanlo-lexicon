@@ -1,0 +1,16 @@
+alternate_readings = []
+canonical_tl = "tuā-phiāng"
+id = 5891
+moe_forms = ["大龐"]
+preferred_form = "大phiāng"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 45; normalized source characters 1865:1872; written form 大phiāng"
+url = "https://tsbp.tgb.org.tw/2015/12/an-ne-leh-pun.html"
+
+[[sources]]
+row = 554
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

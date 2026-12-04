@@ -1,0 +1,16 @@
+alternate_readings = ["to̍h-hé"]
+canonical_tl = "to̍h-hué"
+id = 5882
+moe_forms = ["著火"]
+preferred_form = "to̍h火"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 7; normalized source characters 377:382; written form to̍h火"
+url = "https://tsbp.tgb.org.tw/2015/12/bong.html"
+
+[[sources]]
+row = 8991
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

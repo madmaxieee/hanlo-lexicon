@@ -1,0 +1,16 @@
+alternate_readings = []
+canonical_tl = "tīm-póo"
+id = 5843
+moe_forms = ["燖補"]
+preferred_form = "tīm補"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 3; normalized source characters 116:120; written form tīm補"
+url = "https://tsbp.tgb.org.tw/2015/12/bong.html"
+
+[[sources]]
+row = 14478
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

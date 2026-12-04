@@ -1,0 +1,16 @@
+alternate_readings = []
+canonical_tl = "lâu-kuānn-sám-tih"
+id = 5900
+moe_forms = ["流汗糝滴"]
+preferred_form = "流汗sám滴"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 31; normalized source characters 2337:2343; written form 流汗sám滴"
+url = "https://tsbp.tgb.org.tw/2015/12/blog-post_92.html"
+
+[[sources]]
+row = 14714
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

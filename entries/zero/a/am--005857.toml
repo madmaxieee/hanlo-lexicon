@@ -1,0 +1,16 @@
+alternate_readings = []
+canonical_tl = "am"
+id = 5857
+moe_forms = ["掩"]
+preferred_form = "am"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 21; normalized source characters 212:214; written form am"
+url = "https://tsbp.tgb.org.tw/2015/12/blog-post_53.html"
+
+[[sources]]
+row = 7309
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

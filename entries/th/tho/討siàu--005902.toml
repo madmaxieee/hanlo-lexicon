@@ -1,0 +1,16 @@
+alternate_readings = []
+canonical_tl = "thó-siàu"
+id = 5902
+moe_forms = ["討數"]
+preferred_form = "討siàu"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 45; normalized source characters 3646:3651; written form 討siàu"
+url = "https://tsbp.tgb.org.tw/2015/12/kap-e-kah.html"
+
+[[sources]]
+row = 6767
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

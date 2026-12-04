@@ -1,0 +1,21 @@
+alternate_readings = ["hennh-kiann"]
+canonical_tl = "heh-kiann"
+id = 5861
+moe_forms = ["嚇驚"]
+preferred_form = "heh驚"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 39; normalized source characters 276:280; written form heh驚"
+url = "https://tsbp.tgb.org.tw/2015/12/e_35.html"
+
+[[sources]]
+row = 12129
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"
+
+[[sources]]
+row = 926
+sheet = "又唸作"
+snapshot = "moe-kautian-3e0b2023e0bd"

@@ -1,0 +1,16 @@
+alternate_readings = []
+canonical_tl = "ba̍t-ba̍t-sī"
+id = 5858
+moe_forms = ["密密是"]
+preferred_form = "ba̍t-ba̍t是"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 13; normalized source characters 122:132; written form ba̍t-ba̍t是"
+url = "https://tsbp.tgb.org.tw/2015/12/blog-post_53.html"
+
+[[sources]]
+row = 14264
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

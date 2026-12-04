@@ -1,0 +1,25 @@
+alternate_readings = ["thian-phông"]
+canonical_tl = "thian-pông"
+id = 458
+moe_forms = ["天篷"]
+preferred_form = "天pông"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 25; normalized source characters 1048:1053; written form 天pông"
+url = "https://tsbp.tgb.org.tw/2015/12/an-ne-leh-pun.html"
+
+[[sources]]
+locator = "Article text line 31; normalized source characters 1028:1034; written form 天phông"
+url = "https://tsbp.tgb.org.tw/2016/09/sann-kap-ka-choah.html"
+
+[[sources]]
+row = 1181
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"
+
+[[sources]]
+row = 5368
+sheet = "詞彙比較"
+snapshot = "moe-kautian-3e0b2023e0bd"

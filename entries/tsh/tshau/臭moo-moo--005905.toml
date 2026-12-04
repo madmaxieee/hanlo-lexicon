@@ -1,0 +1,11 @@
+alternate_readings = []
+canonical_tl = "tshàu-moo-moo"
+id = 5905
+moe_forms = []
+preferred_form = "臭moo-moo"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 27; normalized source characters 1089:1097; written form 臭moo-moo"
+url = "https://tsbp.tgb.org.tw/2015/12/an-ne-leh-pun.html"

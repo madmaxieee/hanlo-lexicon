@@ -1,0 +1,16 @@
+alternate_readings = []
+canonical_tl = "tsiánn-tsuí"
+id = 5883
+moe_forms = ["汫水"]
+preferred_form = "tsiánn水"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 5; normalized source characters 341:348; written form tsiánn水"
+url = "https://tsbp.tgb.org.tw/2015/12/lanmai-bat-in-e.html"
+
+[[sources]]
+row = 13655
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

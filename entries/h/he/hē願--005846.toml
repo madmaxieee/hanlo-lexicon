@@ -1,0 +1,16 @@
+alternate_readings = []
+canonical_tl = "hē-guān"
+id = 5846
+moe_forms = ["下願"]
+preferred_form = "hē願"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 41; normalized source characters 3122:3125; written form hē願"
+url = "https://tsbp.tgb.org.tw/2015/12/kap-e-kah.html"
+
+[[sources]]
+row = 553
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"

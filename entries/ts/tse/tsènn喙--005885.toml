@@ -1,0 +1,16 @@
+alternate_readings = ["tsìnn-tshuì"]
+canonical_tl = "tsènn-tshuì"
+id = 5885
+moe_forms = ["諍喙"]
+preferred_form = "tsènn喙"
+review_status = "imported"
+schema_version = 1
+
+[[sources]]
+locator = "Article text line 9; normalized source characters 441:447; written form tsènn喙"
+url = "https://tsbp.tgb.org.tw/2015/12/giame.html"
+
+[[sources]]
+row = 11444
+sheet = "詞目"
+snapshot = "moe-kautian-3e0b2023e0bd"
